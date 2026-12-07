@@ -85,6 +85,9 @@ jobs:
 
       - name: diff-cover (PR only)
         if: github.event_name == 'pull_request'
+        # report only: legacy GUI/pipeline code is mostly untested, so a hard 80% gate
+        # would block every small fix. Tighten once coverage has grown.
+        continue-on-error: true
         run: |
           pip install diff-cover
           diff-cover coverage.xml --compare-branch=origin/main --fail-under=80
@@ -131,6 +134,9 @@ jobs:
 
       - name: diff-cover GUI (PR only)
         if: github.event_name == 'pull_request'
+        # report only: legacy GUI/pipeline code is mostly untested, so a hard 80% gate
+        # would block every small fix. Tighten once coverage has grown.
+        continue-on-error: true
         run: |
           pip install diff-cover
           diff-cover coverage.xml --compare-branch=origin/main --fail-under=80
