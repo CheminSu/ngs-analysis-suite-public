@@ -1,0 +1,242 @@
+###############################################################################
+# NGS Analysis Suite - CI/CD
+# リポジトリ衛生チェック + Bashテスト + Pythonテスト + GUIテスト + Dockerビルド検証
+###############################################################################
+
+name: NGS Pipeline CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  hygiene:
+    name: Repository hygiene (no patient data / secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: pip install pytest PyYAML
+      - run: python -m pytest -q tests/
+
+  bash-tests:
+    name: Bash Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc samtools bcftools tabix
+
+      - name: Run Bash tests
+        run: |
+          bash scripts/tests/run_tests.sh 2>&1 | tee test_output.txt
+          if grep -q "FAIL" test_output.txt; then
+            echo "::error::Bash tests failed"
+            exit 1
+          fi
+
+  python-tests:
+    name: Python Unit Tests + Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install pysam openpyxl PyYAML pandas xlsxwriter pytest-cov
+
+      - name: Run Python tests with coverage
+        run: |
+          python -m pytest scripts/tests/test_*.py -v --tb=short \
+            --ignore=scripts/tests/test_gui.py \
+            --ignore=scripts/tests/test_accessibility.py \
+            --cov=scripts --cov-report=html:coverage_html --cov-report=lcov \
+            --cov-report=xml \
+            --cov-fail-under=50
+
+      - name: diff-cover (PR only)
+        if: github.event_name == 'pull_request'
+        run: |
+          pip install diff-cover
+          diff-cover coverage.xml --compare-branch=origin/main --fail-under=80
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-coverage-report
+          path: |
+            coverage_html/
+            coverage.lcov
+            coverage.xml
+          retention-days: 14
+
+  gui-tests:
+    name: GUI Tests + Coverage (offscreen)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Set up PyQt5 and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pyqt5 xvfb
+          pip install pysam openpyxl PyYAML pytest-cov
+
+      - name: Run GUI tests with coverage
+        run: |
+          QT_QPA_PLATFORM=offscreen python -m pytest scripts/tests/test_gui.py -v --tb=short \
+            --cov=scripts/gui --cov-report=html:coverage_html --cov-report=lcov \
+            --cov-report=xml \
+            --cov-fail-under=40
+
+      - name: diff-cover GUI (PR only)
+        if: github.event_name == 'pull_request'
+        run: |
+          pip install diff-cover
+          diff-cover coverage.xml --compare-branch=origin/main --fail-under=80
+
+      - name: Upload GUI coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gui-coverage-report
+          path: |
+            coverage_html/
+            coverage.lcov
+            coverage.xml
+          retention-days: 14
+
+  accessibility-tests:
+    name: Accessibility Tests + Linter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Set up PyQt5 and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pyqt5 xvfb
+          pip install pysam openpyxl PyYAML
+
+      - name: Run accessibility tests
+        run: QT_QPA_PLATFORM=offscreen python -m pytest scripts/tests/test_accessibility.py -v --tb=short
+
+      - name: Run accessibility linter
+        run: python scripts/tests/lint_accessibility.py
+
+  benchmark-tests:
+    name: Benchmark Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc samtools bcftools tabix
+          pip install pytest
+
+      - name: Run benchmark bash tests
+        run: bash scripts/tests/test_benchmark.sh
+
+      - name: Run benchmark python tests
+        run: python -m pytest scripts/tests/test_benchmark.py -v --tb=short
+
+  e2e-tests:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc samtools bcftools tabix
+
+      - name: Run E2E tests
+        run: bash scripts/tests/test_e2e.sh
+
+  docker-build:
+    name: Docker Build Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t ngs-pipeline:ci-test . --no-cache
+        timeout-minutes: 30
+
+      - name: Verify entrypoint
+        run: docker run --rm ngs-pipeline:ci-test echo "Container starts OK"
+
+  nextflow-lint:
+    name: Nextflow Lint + Stub Run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Nextflow
+        uses: nf-core/setup-nextflow@v2
+        with:
+          version: '24.04.4'
+
+      - name: Nextflow config validation
+        run: nextflow config nextflow/main.nf -profile test,conda
+
+      - name: Nextflow stub-run (test profile)
+        run: |
+          cd nextflow
+          nextflow run main.nf \
+            -profile test,conda \
+            -stub-run \
+            --input ${GITHUB_WORKSPACE}/scripts/tests/fixtures/test_samplesheet.csv \
+            --outdir results_stub \
+            --mode singleton \
+            2>&1 | tee nf_stub.log
+          # Verify pipeline completed (grep returns 0 if found, 1 if not)
+          grep -q "Pipeline completed successfully" nf_stub.log \
+            && echo "Stub run completed successfully" \
+            || { echo "::error::Stub run did not complete successfully"; cat nf_stub.log; exit 1; }
+
+  shellcheck:
+    name: ShellCheck Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: Run ShellCheck on library files
+        run: shellcheck -S error scripts/lib/*.sh scripts/run_*.sh docker/entrypoint.sh

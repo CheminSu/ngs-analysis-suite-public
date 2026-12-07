@@ -1,0 +1,27 @@
+#	参照DBマニフェスト — scripts/setup/fetch_references.py が読み込む
+#	filename は params.ref_base からの相対パス (実レイアウトのサブディレクトリを含む)
+#	tier:     essential=最小(アノテVCF等,数GB) / full=大容量(CADD/dbNSFP等,数百GB)
+#	license:  open=再配布可(自動DL) / academic=学術条件(要確認,原則各自DL) / restricted=有償/要ライセンス(手動配置のみ)
+#	url が '-' の場合は各自の公式取得が必要。checksum は取得時に references.lock へ記録。
+#	columns: key	filename	version	tier	license	url	checksum	notes
+key	filename	version	tier	license	url	checksum	notes
+fasta	genome/GRCh38/resources_broad_hg38_v0_Homo_sapiens_assembly38.fasta	GRCh38_v0	essential	open	https://storage.googleapis.com/genomics-public-data/resources/broad/hg38/v0/Homo_sapiens_assembly38.fasta	-	Broad GRCh38 参照 (+.fai/.dict も別途)
+known_sites	dbsnp/resources_broad_hg38_v0_Homo_sapiens_assembly38.dbsnp138.vcf	138	essential	open	https://storage.googleapis.com/genomics-public-data/resources/broad/hg38/v0/Homo_sapiens_assembly38.dbsnp138.vcf	-	BQSR known-sites (dbSNP138)
+clinvar_vcf	clinvar/clinvar.vcf.gz	weekly	essential	open	https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz	-	毎週更新。定期再取得推奨
+gnomad_sv_vcf	gnomad_sv/gnomad.v4.1.sv.sites.vcf.gz	v4.1	essential	open	https://gnomad.broadinstitute.org/downloads	-	gnomAD SV v4.1 sites
+gnomad_mtdna	gnomad_mtdna/gnomad.genomes.v3.1.sites.chrM.vcf.bgz	v3.1	essential	open	https://gnomad.broadinstitute.org/downloads	-	mtDNA 集団頻度 (AF_hom/AF_het)
+apogee2_vcf	mitimpact/apogee2_annotation.vcf.gz	2	essential	open	https://mitimpact.css-mendel.it/	-	mtDNA missense 病原性メタ予測
+mitomap	mitomap/mtdna_pathogenic_combined.vcf.gz	2024	essential	academic	https://www.mitomap.org/foswiki/bin/view/MITOMAP/Resources	-	MITOMAP disease (利用規約要確認)
+spliceai_snv	spliceai/spliceai_scores.raw.snv.hg38.vcf.gz	1.3	full	academic	https://basespace.illumina.com/s/otSPW8hnhaZR	-	Illumina SpliceAI 事前計算 (要アカウント)
+spliceai_indel	spliceai/spliceai_scores.raw.indel.hg38.vcf.gz	1.3	full	academic	https://basespace.illumina.com/s/otSPW8hnhaZR	-	同上 (indel)
+slivar_gnomad	slivar/gnomad.hg38.genomes.v3.zip	v3	essential	open	https://github.com/brentp/slivar/releases	-	slivar 用 gnomAD カスタムDB
+delly_exclude	delly/human.hg38.excl.tsv	hg38	essential	open	https://raw.githubusercontent.com/dellytools/delly/main/excludeTemplates/human.hg38.excl.tsv	-	DELLY 除外領域
+giab_truth_vcf	giab/HG001_GRCh38_1_22_v4.2.1_benchmark.vcf.gz	v4.2.1	essential	open	https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/latest/GRCh38/	-	GIAB truth (benchmark)
+giab_truth_bed	giab/HG001_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed	v4.2.1	essential	open	https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/latest/GRCh38/	-	GIAB 高信頼領域
+cadd_snv	cadd/whole_genome_SNVs.tsv.gz	v1.7	full	academic	https://cadd.gs.washington.edu/download	-	CADD 全ゲノムSNV (~350GB, 非商用条件)
+cadd_indel	cadd/InDels.tsv.gz	v1.7	full	academic	https://cadd.gs.washington.edu/download	-	CADD indel
+dbnsfp	dbnsfp/dbNSFP5.3.1a_grch38.gz	5.3.1a	full	academic	https://www.dbnsfp.org/download	-	dbNSFP (学術ライセンス, 大容量)
+dbnsfp_gene	dbnsfp/dbNSFP5.3_gene.gz	5.3	full	academic	https://www.dbnsfp.org/download	-	dbNSFP gene-level
+hgmd_vcf	hgmd/HGMD_from_db_hg38.vcf.gz	subscription	full	restricted	-	-	HGMD Professional (有償・再配布不可)。各自ライセンスで取得し手動配置
+omim	omim/genemap2.txt	subscription	essential	restricted	-	-	OMIM (要ライセンス)。api.omim.org 経由で各自取得
+megane_kmer_db	megane/kmer_db	1	full	open	https://github.com/shohei-kojima/MEGAnE	-	MEGAnE k-mer DB (作成に時間, 事前配布推奨)

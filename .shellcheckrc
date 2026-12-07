@@ -1,0 +1,23 @@
+# ShellCheck configuration for NGS Pipeline
+# https://www.shellcheck.net/wiki/
+
+# Allow sourcing from variable paths (common in pipeline_common.sh, vep_utils.sh)
+source-path=scripts/lib
+source-path=scripts/modules
+
+# SC2086: Double quote to prevent globbing and word splitting
+# We do NOT globally disable SC2086 as it catches real bugs.
+# Instead, use per-line directives: # shellcheck disable=SC2086
+# for intentional word splitting (e.g., $SKIP_STEPS expansion).
+
+# SC1091: Not following sourced file (source path not found)
+# Our scripts source files with dynamic paths that ShellCheck cannot resolve
+disable=SC1091
+
+# SC2034: Variable appears unused
+# Many variables are set in one script and used after being sourced in another
+disable=SC2034
+
+# SC2155: Declare and assign separately to avoid masking return values
+# This pattern is widespread in the codebase and generally safe in our usage
+disable=SC2155

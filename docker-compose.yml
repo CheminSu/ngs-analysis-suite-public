@@ -1,0 +1,63 @@
+###############################################################################
+# NGS Pipeline v6.1 - Docker Compose
+# 臨床ゲノム解析パイプライン用構成
+#
+# 使い方:
+#   docker-compose run --rm ngs-pipeline bash scripts/run_trio_pipeline_v6_optimized.sh <config>
+###############################################################################
+
+services:
+  ngs-pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ngs-pipeline:v6.1
+    container_name: ngs-pipeline
+    volumes:
+      # リファレンスデータ（読み取り専用）- .envで上書き可能
+      - ${HOST_REFERENCE_DIR:-/data/extradrive3/reference}:/reference:ro
+      # 入力FASTQデータ（読み取り専用）
+      - ${HOST_FASTQ_DIR:-/data/extradrive2/fastq}:/data/input:ro
+      # 結果出力ディレクトリ
+      - ${HOST_RESULTS_DIR:-/data/extradrive2/results}:/data/output
+      # パイプラインスクリプト（開発時）
+      - ./scripts:/opt/ngs/scripts:ro
+      - ./config:/opt/ngs/config:ro
+    environment:
+      - REF_BASE=/reference
+      - OUTPUT_DIR=/data/output
+      - TZ=Asia/Tokyo
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+        limits:
+          memory: 128G
+          cpus: '20'
+    shm_size: '32g'  # VEP RAMディスクキャッシュ用
+    tmpfs:
+      - /tmp:size=10G
+    security_opt:
+      - no-new-privileges:true
+    read_only: false
+    restart: "no"
+
+  # GPU対応Parabricks
+  parabricks:
+    image: nvcr.io/nvidia/clara/clara-parabricks:4.6.0-1
+    container_name: parabricks
+    volumes:
+      - ${HOST_REFERENCE_DIR:-/data/extradrive3/reference}:/reference:ro
+      - ${HOST_DATA_DIR:-/data/extradrive2}:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    shm_size: '16g'
+    restart: "no"

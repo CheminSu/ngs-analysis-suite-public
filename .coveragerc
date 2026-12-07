@@ -1,0 +1,23 @@
+[run]
+source = scripts/gui, scripts
+omit =
+    scripts/tests/*
+    */__pycache__/*
+    */test_*
+    scripts/gui/core/__init__.py
+
+[report]
+fail_under = 50
+show_missing = True
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    if __name__ == .__main__
+    raise NotImplementedError
+    pass
+
+[html]
+directory = coverage_html
+
+[lcov]
+output = coverage.lcov

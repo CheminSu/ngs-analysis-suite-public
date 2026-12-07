@@ -1,0 +1,14 @@
+# CNV解析用 正常コントロールコホート登録簿
+# GUI (Singleton/Trio) のコホート選択と pipeline_config.sh の解決に使われる。
+# 列: 1:name 2:type 3:ctr_bam_glob 4:clincnv_cov 5:target_bed 6:label 7:note
+#     8:interval_list 9:gcnv_model_dir 10:cnvkit_ref_cnn 11:exomedepth_counts 12:xhmm_matrix
+#   - CNVはbait(capture kit)・プラットフォーム一致のコントロールが大前提。
+#     不一致コホートはread-depthの系統誤差がCNVシグナルを圧倒し偽陽性/偽陰性の主因になる。
+#   - "-" は未設定。target_bed はWESコホートで必須 (bait BED)。
+#   - 9:gcnv_model_dir は gcnv-model/ と ploidy-model/ を含むディレクトリ →
+#     GATK gCNV が事前学習モデルによる case mode (1検体運用) で走る。
+#   - 行を追加すればGUIの選択肢に自動で現れる。
+# name	type	ctr_bam_glob	clincnv_cov	target_bed	label	note	interval_list	gcnv_model_dir	cnvkit_ref_cnn	exomedepth_counts	xhmm_matrix
+macrogen_wgs	WGS	/data/extradrive3/ctr/bam/Macro_t2m_*.bqsr.bam	/data/extradrive3/ctr/clincnv_cohort/merged/normal_cohort_nochrM.cov	-	Macrogen WGS (Macro_t2m 10検体)	PCR-free WGS正常10検体。WGS検体のCNVkit/ClinCNV標準コホート	-	-	-	-	-
+twist	WES	/data/extradrive3/ctr/bam/C*v2t.bam	-	-	Twist Exome (C*v2t)	仮割当: suffix "v2t"=Twist想定。bait BED (target_bed) と実BAMの対応を要確認・修正	-	-	-	-	-
+nanbyomu	WES	/data/extradrive21/NGS/reference/ctr_nanbyou_wes/bam/*.bam	/data/extradrive3/reference/20260318_ReadCount/ClinCNV_bed/nanbyome_cohort_100.cov	/data/extradrive3/reference/20260318_ReadCount/Target_CoveredRegion_hg38_Nanbyome_Sep2024_hg38.bed	難病WES (Nanbyome Sep2024, 参照100検体)	20260318_ReadCount の事前構築リファレンス一式 (gCNV学習済モデル/ClinCNV cov 100検体/ExomeDepth/CNVkit PoN/XHMM)。BAM 13検体はBML_WES_Singleton由来の患者PoN — 自症例再解析時はself除外 (ctr_nanbyou_wes/README.md)	/data/extradrive3/reference/20260318_ReadCount/gcnv_model/model_space.interval_list	/data/extradrive3/reference/20260318_ReadCount/gcnv_model	/data/extradrive3/reference/20260318_ReadCount/pon_extra/cnvkit/pon_reference.cnn	/data/extradrive3/reference/20260318_ReadCount/exomedepth_reference_counts.tsv	/data/extradrive3/reference/20260318_ReadCount/pon_extra/xhmm/pon_depth_matrix.txt

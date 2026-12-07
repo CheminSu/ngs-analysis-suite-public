@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "NGS Analysis Suite: clinical WGS/WES analysis pipeline (Nextflow DSL2) with a PyQt5 GUI suite"
+type: software
+authors:
+  - family-names: Su
+    given-names: Chemin
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # TODO: add ORCID
+    # affiliation: "TODO"
+version: "6.4.0"
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/CheminSu/ngs-analysis-suite-public"
+keywords:
+  - bioinformatics
+  - next-generation sequencing
+  - whole-exome sequencing
+  - whole-genome sequencing
+  - copy-number variation
+  - rare disease
+  - Nextflow
+# preferred-citation:   # TODO: add once the paper / Zenodo DOI is available
+#   type: article
+#   authors:
+#     - family-names: Su
+#       given-names: Chemin
+#   title: "..."
+#   journal: "..."
+#   year: 2027
+#   doi: "10.xxxx/xxxxx"

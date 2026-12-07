@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#bgGradient)" stroke="#4a90d9" stroke-width="3"/>
+
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8f4fc"/>
+      <stop offset="100%" style="stop-color:#c9e4f6"/>
+    </linearGradient>
+    <linearGradient id="dnaStrand1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b9d"/>
+      <stop offset="50%" style="stop-color:#c44569"/>
+      <stop offset="100%" style="stop-color:#ff6b9d"/>
+    </linearGradient>
+    <linearGradient id="dnaStrand2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4ecdc4"/>
+      <stop offset="50%" style="stop-color:#2d9a94"/>
+      <stop offset="100%" style="stop-color:#4ecdc4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- DNA Double Helix - Left strand -->
+  <path d="M 35 20
+           Q 55 35, 35 50
+           Q 15 65, 35 80
+           Q 55 95, 35 110"
+        stroke="url(#dnaStrand1)" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+  <!-- DNA Double Helix - Right strand -->
+  <path d="M 55 20
+           Q 35 35, 55 50
+           Q 75 65, 55 80
+           Q 35 95, 55 110"
+        stroke="url(#dnaStrand2)" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+  <!-- Base pairs (horizontal connections) -->
+  <line x1="38" y1="28" x2="52" y2="28" stroke="#ffd93d" stroke-width="4" stroke-linecap="round"/>
+  <line x1="30" y1="43" x2="60" y2="43" stroke="#6bcb77" stroke-width="4" stroke-linecap="round"/>
+  <line x1="38" y1="58" x2="52" y2="58" stroke="#ffd93d" stroke-width="4" stroke-linecap="round"/>
+  <line x1="25" y1="73" x2="65" y2="73" stroke="#6bcb77" stroke-width="4" stroke-linecap="round"/>
+  <line x1="38" y1="88" x2="52" y2="88" stroke="#ffd93d" stroke-width="4" stroke-linecap="round"/>
+  <line x1="30" y1="103" x2="60" y2="103" stroke="#6bcb77" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Cute sparkles -->
+  <circle cx="85" cy="30" r="4" fill="#ffd93d"/>
+  <circle cx="95" cy="45" r="3" fill="#ff6b9d"/>
+  <circle cx="80" cy="55" r="2" fill="#4ecdc4"/>
+
+  <!-- NGS text -->
+  <text x="88" y="85" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#4a90d9">NGS</text>
+
+  <!-- Small DNA bases decoration -->
+  <text x="78" y="105" font-family="Arial, sans-serif" font-size="10" fill="#c44569" font-weight="bold">A</text>
+  <text x="88" y="105" font-family="Arial, sans-serif" font-size="10" fill="#4ecdc4" font-weight="bold">T</text>
+  <text x="98" y="105" font-family="Arial, sans-serif" font-size="10" fill="#6bcb77" font-weight="bold">G</text>
+  <text x="108" y="105" font-family="Arial, sans-serif" font-size="10" fill="#ffd93d" font-weight="bold">C</text>
+</svg>

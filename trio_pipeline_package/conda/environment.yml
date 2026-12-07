@@ -1,0 +1,76 @@
+name: trio_analysis
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # Core tools
+  - python>=3.10
+  - pip
+
+  # QC and Preprocessing
+  - fastp>=0.23.4
+  - fastqc>=0.12.1
+  - multiqc>=1.18
+
+  # Alignment
+  - bwa-mem2>=2.2.1
+  - samtools>=1.18
+  - htslib>=1.18
+
+  # BAM Processing
+  - picard>=3.0
+  - mosdepth>=0.3.6
+
+  # Variant Calling (GLnexus)
+  - glnexus>=1.4.1
+
+  # VCF Tools
+  - bcftools>=1.18
+  - tabix
+  - bgzip
+  - vcftools>=0.1.16
+
+  # Annotation
+  - ensembl-vep>=112.0
+  - perl>=5.32
+  - perl-dbi
+  - perl-dbd-mysql
+  - perl-bio-db-hts
+
+  # Phasing
+  - whatshap>=2.1
+
+  # CNV Analysis
+  - cnvkit>=0.9.10
+  - r-base>=4.2
+  - r-dnacopy
+
+  # SV Detection
+  - manta>=1.6.0
+  - delly>=1.2.6
+  - smoove>=0.2.8
+  - survivor>=1.0.7
+
+  # Repeat/ME Analysis
+  - repeatmasker>=4.1.5
+  - rmblast>=2.14.0
+
+  # Utilities
+  - parallel
+  - pigz
+  - bc
+  - gawk
+
+  # Python packages
+  - pandas>=2.0
+  - numpy>=1.24
+  - pysam>=0.21
+  - cyvcf2>=0.30
+  - matplotlib>=3.7
+  - seaborn>=0.12
+
+  - pip:
+    # Additional Python packages via pip
+    - pybedtools
+    - gffutils

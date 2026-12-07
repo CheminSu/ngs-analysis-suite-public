@@ -1,0 +1,32 @@
+# VEP Annotation Presets
+# Used by NGS pipelines for dbNSFP and dbNSFP_gene plugin configuration
+#
+# Three presets are available:
+#   COMPREHENSIVE: All 501 variant + 149 gene fields (slowest, most detailed)
+#   STANDARD: ~100 important fields for clinical interpretation (balanced)
+#   MINIMAL: 20 essential fields for quick screening (fastest)
+
+presets:
+  COMPREHENSIVE:
+    description: "Full annotation (501 variant + 149 gene fields)"
+    description_ja: "全フィールドアノテーション (最も詳細、最も遅い)"
+    variant_fields_file: "/home/user/NGS/config/dbnsfp_variant_all_fields.txt"
+    gene_fields_file: "/home/user/NGS/config/dbnsfp_gene_all_fields.txt"
+    estimated_time_multiplier: 3.0
+
+  STANDARD:
+    description: "Important fields for clinical interpretation (~100 fields)"
+    description_ja: "臨床解釈に重要なフィールド (バランス型)"
+    variant_fields_file: "/home/user/NGS/config/dbnsfp_variant_standard.txt"
+    gene_fields_file: "/home/user/NGS/config/dbnsfp_gene_standard.txt"
+    estimated_time_multiplier: 1.5
+
+  MINIMAL:
+    description: "Essential fields for quick screening (20 fields)"
+    description_ja: "必要最低限のフィールド (最速)"
+    variant_fields_file: "/home/user/NGS/config/dbnsfp_variant_minimal.txt"
+    gene_fields_file: "/home/user/NGS/config/dbnsfp_gene_minimal.txt"
+    estimated_time_multiplier: 1.0
+
+# Default preset
+default: STANDARD

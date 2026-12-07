@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# NGS Analysis Suite — Python dependencies
+# Derived from source imports + CI (.github/workflows/ci.yml).
+# Install:  pip install -r requirements.txt
+# For conda-based pipeline environments, see trio_pipeline_package/conda/environment.yml
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ── Core: data handling & reporting ─────────────────────────────────────────
+pandas>=1.5
+numpy>=1.23
+openpyxl>=3.1
+xlsxwriter
+PyYAML
+requests
+tqdm
+
+# ── Genomics ────────────────────────────────────────────────────────────────
+pysam>=0.21
+pyfaidx
+pyBigWig
+
+# ── Plotting / stats / office output ───────────────────────────────────────
+matplotlib
+statsmodels
+Pillow
+python-pptx
+
+# ── Desktop GUI suite (scripts/gui) ─────────────────────────────────────────
+# (tkinter is part of the standard library and is not listed here)
+PyQt5>=5.15
+
+# ── Monitoring (optional) ───────────────────────────────────────────────────
+psutil
+prometheus-client
+
+# ── Machine-learning annotators (optional; large) ───────────────────────────
+# Needed only for CNV ECOLE / SpliceAI-PyTorch style models.
+# torch
+# h5py
+# pyliftover        # coordinate liftover helpers
+
+# ── Testing ─────────────────────────────────────────────────────────────────
+pytest>=7
+pytest-cov

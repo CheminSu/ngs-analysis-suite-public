@@ -1,0 +1,65 @@
+# バイナリ・大容量データ
+*.bam
+*.bam.bai
+*.cram
+*.crai
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.vcf.gz
+*.vcf.gz.tbi
+*.vcf.gz.csi
+*.bed.gz
+*.bed.gz.tbi
+
+# リファレンスデータ
+reference/
+
+# 結果出力
+results/
+
+# 一時ファイル
+*.tmp
+*.temp
+*.swp
+*~
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ログ
+*.log
+g2p_log_dir_*/
+
+# 環境
+.env
+*.env
+credentials*
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker（自身は除外）
+docker-compose.override.yml
+
+# VEPキャッシュ
+.vep/
+
+# ドキュメント（ランタイム不要）
+docs/
+*.md
+!scripts/environments/README.md
+!THIRD_PARTY_NOTICES.md
+
+# テスト（ランタイム不要）
+scripts/tests/
