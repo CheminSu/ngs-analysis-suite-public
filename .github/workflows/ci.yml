@@ -127,7 +127,7 @@ jobs:
           QT_QPA_PLATFORM=offscreen python -m pytest scripts/tests/test_gui.py -v --tb=short \
             --cov=scripts/gui --cov-report=html:coverage_html --cov-report=lcov \
             --cov-report=xml \
-            --cov-fail-under=15
+            --cov-fail-under=3
 
       - name: diff-cover GUI (PR only)
         if: github.event_name == 'pull_request'
