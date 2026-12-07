@@ -497,7 +497,7 @@ step_1a_fastqc_raw() {
     if $SKIP_FASTQC_RAW; then log_info "Skipping Step 1a (SKIP_FASTQC_RAW=true)"; return; fi
     if should_skip "1a"; then log_info "Skipping Step 1a"; return; fi
 
-    if [[ -f "$OUTPUT_DIR/qc/fastqc_raw/"*"_R1_fastqc.html" ]]; then
+    if compgen -G "$OUTPUT_DIR/qc/fastqc_raw/*_R1_fastqc.html" > /dev/null; then
         log_info "Skipping Step 1a (output exists)"
         return
     fi

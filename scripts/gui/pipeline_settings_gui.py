@@ -3730,7 +3730,7 @@ class PipelineSettingsGUI(QDialog):
             "Excelモード = Excelに表示するカラム数 (見やすさに影響)<br>"
             "例: VEP=COMPREHENSIVE + Excel=Standard → 全計算、主要カラムのみ表示"
             "</i></small>")
-        excel_mode_desc.setStyleSheet("color: #7f8c8d; margin: 0 0 8px 4px;")
+        excel_mode_desc.setStyleSheet("color: #595959; margin: 0 0 8px 4px;")
         excel_layout.addWidget(excel_mode_desc)
 
         # 区切り線

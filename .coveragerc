@@ -7,7 +7,6 @@ omit =
     scripts/gui/core/__init__.py
 
 [report]
-fail_under = 50
 show_missing = True
 exclude_lines =
     pragma: no cover

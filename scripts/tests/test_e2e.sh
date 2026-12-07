@@ -204,10 +204,10 @@ else
     fail ".coveragerc missing"
 fi
 
-if grep -q "fail_under = 40" "${PROJECT_DIR}/.coveragerc" 2>/dev/null; then
-    pass ".coveragerc has 40% threshold"
+if grep -q -- "--cov-fail-under=" "${PROJECT_DIR}/.github/workflows/ci.yml" 2>/dev/null; then
+    pass "CI enforces a coverage floor"
 else
-    fail ".coveragerc missing 40% threshold"
+    fail "CI has no --cov-fail-under"
 fi
 
 # ─── Summary ──────────────────────────────────────────────────────────────────

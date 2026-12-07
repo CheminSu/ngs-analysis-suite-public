@@ -133,6 +133,10 @@ class TestNGSLauncher(unittest.TestCase):
         for tool_id, info in NGSLauncher.TOOLS.items():
             self.assertIn('name', info, f"{tool_id}: 'name'がありません")
             self.assertIn('description', info, f"{tool_id}: 'description'がありません")
+            if 'script' in info:
+                # 別プロセスで起動するツールは module/class の代わりに script を持つ
+                self.assertTrue(info['script'].endswith('.py'), f"{tool_id}: script が .py でない")
+                continue
             self.assertIn('module', info, f"{tool_id}: 'module'がありません")
             self.assertIn('class', info, f"{tool_id}: 'class'がありません")
 

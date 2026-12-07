@@ -423,7 +423,7 @@ class SingletonV2GUI(QMainWindow):
 
         self.module_vars = {}
         colors = ['#2ecc71', '#3498db', '#9b59b6', '#e67e22', '#1abc9c', '#e74c3c', '#f39c12',
-                  '#7f8c8d', '#34495e', '#ff6b6b', '#c0392b', '#16a085', '#8e44ad', '#2980b9',
+                  '#595959', '#34495e', '#ff6b6b', '#c0392b', '#16a085', '#8e44ad', '#2980b9',
                   '#d35400', '#27ae60', '#2c3e50']
         for i, (key, text, default) in enumerate(modules):
             row = QHBoxLayout()
@@ -530,7 +530,7 @@ class SingletonV2GUI(QMainWindow):
 
         # BED 自動切替情報
         bed_info = QLabel(f"BED自動切替: Nanbyome={TARGET_BED_NANBYOME.split('/')[-1]} / Twist={TARGET_BED_TWIST.split('/')[-1]}")
-        bed_info.setStyleSheet("color: #7f8c8d; font-size: 11px;")
+        bed_info.setStyleSheet("color: #595959; font-size: 11px;")
         bed_info.setWordWrap(True)
         cnv_layout.addWidget(bed_info)
 
@@ -747,7 +747,7 @@ class SingletonV2GUI(QMainWindow):
 
         # リファレンス情報
         ref_group = QGroupBox("リファレンス設定 (固定)")
-        ref_group.setStyleSheet(self._group_style('#7f8c8d'))
+        ref_group.setStyleSheet(self._group_style('#595959'))
         ref_layout = QVBoxLayout(ref_group)
         refs = [
             "BED:  Target_CoveredRegion_hg38_Nanbyome_Sep2024_hg38.bed (294,637 regions)",
@@ -791,7 +791,7 @@ class SingletonV2GUI(QMainWindow):
         btn_layout.addStretch()
         self.timer_label = QLabel("")
         self.timer_label.setFont(QFont("Consolas", 22))
-        self.timer_label.setStyleSheet("color: #7f8c8d;")
+        self.timer_label.setStyleSheet("color: #595959;")
         btn_layout.addWidget(self.timer_label)
         layout.addLayout(btn_layout)
 
@@ -812,7 +812,7 @@ class SingletonV2GUI(QMainWindow):
             ('sample', 'サンプル', '-', '#0077b6'),
             ('input',  '入力',     '-', '#2ecc71'),
             ('step',   'ステップ', '-', '#e67e22'),
-            ('elapsed','経過時間', '-', '#7f8c8d'),
+            ('elapsed','経過時間', '-', '#595959'),
         ]
         for key, label, value, color in card_defs:
             card = QFrame()

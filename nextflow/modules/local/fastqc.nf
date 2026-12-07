@@ -30,9 +30,12 @@ process FASTQC {
     """
 
     stub:
-    def prefix = task.ext.prefix ?: "${meta.id}"
+    // FastQC names its output after each input file; mirror that so raw and
+    // trimmed reads of the same sample do not collide downstream (MultiQC).
+    def names = (reads instanceof List ? reads : [reads]).collect { it.name.replaceAll(/\.(fastq|fq)(\.gz)?$/, '') }
+    def outs  = names.collect { "${it}_fastqc.html ${it}_fastqc.zip" }.join(' ')
     """
-    touch ${prefix}_fastqc.html ${prefix}_fastqc.zip
+    touch ${outs}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
