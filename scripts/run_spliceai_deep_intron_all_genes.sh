@@ -64,9 +64,9 @@ while IFS= read -r gene || [ -n "$gene" ]; do
     echo "ステップ1: イントロン変異の抽出" | tee -a "$LOG_FILE"
     
     # bcftoolsで全変異を取得し、Pythonでフィルタリング
-    bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t[%GT]\t%CSQ\n' \
-        "$VCF_INPUT" 2>/dev/null | \
-    python3 << PYTHON_SCRIPT > "$intron_vcf"
+    # heredoc を python3 の stdin にすると bcftools のパイプ入力が失われるため、
+    # スクリプト本体は -c で渡し、stdin は bcftools の出力に使う
+    filter_py=$(cat << PYTHON_SCRIPT
 import sys
 
 GENE = "$gene"
@@ -119,6 +119,10 @@ for line in sys.stdin:
         seen.add(key)
         print(f"{chrom}\t{pos}\t.\t{ref}\t{alt}\t.\t.\t.")
 PYTHON_SCRIPT
+)
+    bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t[%GT]\t%CSQ\n' \
+        "$VCF_INPUT" 2>/dev/null | \
+    python3 -c "$filter_py" > "$intron_vcf"
     
     variant_count=$(grep -v "^#" "$intron_vcf" | wc -l)
     echo "  抽出された変異数: $variant_count" | tee -a "$LOG_FILE"

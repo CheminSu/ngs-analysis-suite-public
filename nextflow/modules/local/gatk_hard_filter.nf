@@ -88,6 +88,7 @@ process GATK_HARD_FILTER {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     cp ${vcf} ${prefix}_hard_filtered.vcf.gz
+    touch ${prefix}_hard_filtered.vcf.gz.tbi
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

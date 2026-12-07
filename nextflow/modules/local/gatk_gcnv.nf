@@ -101,9 +101,10 @@ process GATK_GCNV_COUNTS {
         ? "zcat -f ${encode_bl} | cut -f1-3 | grep -v '^#' > encode_blacklist.bed" \
         : "true"
     // segdup トラックをソート+索引化 (GATK: 'must support random access ... index it')
-    def prep_segdup = (segdup_mode != 'exclude' && has_segdup_use) \
-        ? "zcat -f ${segdup_bed} | grep -v '^#' | cut -f1-3 | sort -k1,1 -k2,2n > segdup_sorted.bed\n    gatk IndexFeatureFile -I segdup_sorted.bed" \
-        : "true"
+    def prep_segdup = "true"
+    if ( segdup_mode != 'exclude' && has_segdup_use ) {
+        prep_segdup = "zcat -f ${segdup_bed} | grep -v '^#' | cut -f1-3 | sort -k1,1 -k2,2n > segdup_sorted.bed\n    gatk IndexFeatureFile -I segdup_sorted.bed"
+    }
     """
     # segdup='annotate' モード: ENCODE blacklist を -XL 用 .bed に展開（segdupは除外しない）
     ${prep_encode}

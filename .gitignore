@@ -64,7 +64,10 @@ data/
 raw/
 *.ped
 samplesheet*.csv
+!tests/data/
 !tests/data/**
+!scripts/tests/data/
+!scripts/tests/data/**
 
 # ── Nextflow ────────────────────────────────────────────────────────────────
 .nextflow/

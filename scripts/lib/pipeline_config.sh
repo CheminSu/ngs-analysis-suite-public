@@ -453,7 +453,11 @@ EXCEL_CADD=${EXCEL_CADD:-true}
 EXCEL_POPEVE=${EXCEL_POPEVE:-true}
 EXCEL_ROW_HIGHLIGHT=${EXCEL_ROW_HIGHLIGHT:-true}
 # Excel出力モード: minimal (~50列), standard (~100列, デフォルト), comprehensive (全カラム)
-EXCEL_MODE=${EXCEL_MODE:-standard}
+if [[ "${CLINICAL_MINIMAL:-false}" == "true" ]]; then
+    EXCEL_MODE=${EXCEL_MODE:-minimal}   # CLINICAL_MINIMAL の既定は minimal
+else
+    EXCEL_MODE=${EXCEL_MODE:-standard}
+fi
 
 ###############################################################################
 # 高度解析モジュール設定

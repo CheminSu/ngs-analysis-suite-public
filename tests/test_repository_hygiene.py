@@ -8,7 +8,7 @@ Fails when the tracked tree contains
   * an absolute path under a personal mount (/media/<user>/...).
 
 Run:  pytest tests/test_repository_hygiene.py
-Small, synthetic fixtures may be placed under tests/data/ (allow-listed by name).
+Small, synthetic fixtures may be placed under tests/data/ or scripts/tests/data/.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ DATA_SUFFIXES = (
     '.vcf', '.vcf.gz', '.bcf', '.gvcf', '.g.vcf.gz', '.tbi', '.csi',
     '.xlsx', '.xls', '.pptx', '.docx', '.odt', '.pdf', '.h5', '.hdf5', '.pkl', '.rds',
 )
-FIXTURE_DIRS = ('tests/data/',)
+FIXTURE_DIRS = ('tests/data/', 'scripts/tests/data/')
 
 SECRET_PATTERNS = {
     'private key': re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'),

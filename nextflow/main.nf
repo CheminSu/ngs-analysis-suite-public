@@ -184,6 +184,8 @@ if ( !params.input ) {
 // ─── Validate critical reference files ──────────────────────────────────────
 
 def validateRefFile(path, name) {
+    // -stub-run (CI) では実ファイルを使わないので参照ファイルの存在確認を省く
+    if ( workflow.stubRun ) return
     if ( path && !file(path).exists() ) {
         log.error "ERROR: ${name} not found: ${path}"
         exit 1

@@ -51,10 +51,12 @@ workflow VARIANT_CALLING {
 
         if ( params.use_gpu_gatk != false ) {
             // Serialize GPU: wait for DeepVariant to release GPU before starting HC
-            def ch_bam_after_dv = params.run_deepvariant
-                ? bam_bai.join( DEEPVARIANT.out.gvcf.map { meta, gvcf -> [ meta, true ] }, remainder: true )
+            ch_bam_after_dv = bam_bai
+            if ( params.run_deepvariant ) {
+                ch_bam_after_dv = bam_bai
+                    .join( DEEPVARIANT.out.gvcf.map { meta, gvcf -> [ meta, true ] }, remainder: true )
                     .map { meta, bam, bai, done -> [ meta, bam, bai ] }
-                : bam_bai
+            }
             PARABRICKS_HAPLOTYPECALLER( ch_bam_after_dv, fasta, fasta_fai, fasta_dict, known_sites, known_sites_idx )
             ch_gatk_gvcf     = PARABRICKS_HAPLOTYPECALLER.out.gvcf
             ch_gatk_gvcf_tbi = PARABRICKS_HAPLOTYPECALLER.out.gvcf_tbi
